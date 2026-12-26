@@ -1,0 +1,7 @@
+# Created by Enzo D'Andrea <dandreaenzo@gmail.com>.
+node_modules
+dist
+coverage
+cve-report-*.json
+*.tsbuildinfo
+.env*

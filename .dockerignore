@@ -1,0 +1,9 @@
+**
+!codegraph-ai/
+!codegraph-ai/**
+!scripts/
+!scripts/**
+!manager/
+!manager/source_file_links.py
+codegraph-ai/**/target
+**/__pycache__

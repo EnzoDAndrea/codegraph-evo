@@ -1,0 +1,41 @@
+{
+  "repository": "https://github.com/alex-pinkus/tree-sitter-swift",
+  "version": "0.7.4",
+  "sourceTag": "0.7.4",
+  "sourceCommit": "171fa3bc343233fe07f5e17205aaada33d778825",
+  "generatedTag": "0.7.4-with-generated-files",
+  "generatedCommit": "82bb3a533e0801fd2bbaa11dc49676e10bf41948",
+  "generator": "tree-sitter-cli 0.23.0 (package-lock.json of the tag); regeneration of the unmodified grammar.js byte-identical to the generated tag (parser.c, grammar.json, node-types.json)",
+  "abi": 14,
+  "upstreamFiles": {
+    "grammar.js": "099f05e439858254ec3c20d6f9f5b0703d53453e4405edf2e2b6f1e7fcfd1d53",
+    "src/parser.c": "5f4fbae2b3af1e2f0dd10270fd787b18ed0107331615c73ca27a13605995da99",
+    "src/grammar.json": "b253bfff2e4ac2d9ec526663d9009b4b126e21c9097f8bc484bfb42249675ed2",
+    "src/node-types.json": "8aaacae8c7cebe885d23d031894d646adbcdd9b131798b2dc83d31b2f7182011",
+    "src/scanner.c": "b0abca0bb8d9e34da210ef0fac14f67c4fb40cb2625c4e51bd42ea80ac59d1b1",
+    "src/tree_sitter/parser.h": "a1f6ef161fbaf48a0e10fca90ef5290a062462b307b3898aa562993853b9f80a",
+    "src/tree_sitter/array.h": "4ff743903dc46f5db6aa54f31c6b4d160a8a9779e5b2ab1ee59ae7ebcd850ea1",
+    "src/tree_sitter/alloc.h": "253b44a7b4313a7afd0c505c2fc6e7ce4b8e78955ebf4be3ea000532ec060673",
+    "bindings/rust/build.rs": "0b33a0c436b781f93037411cc1fd1d8536268e616949a222bf6b8d34dcc5366e",
+    "bindings/rust/lib.rs": "6d20c388c0d9da1af82304151cfd852955838ad456adc96864fe3016fc35ef92",
+    "LICENSE": "3533cec129bb4bba015c0d61d86dd7c3b7e82110e4d2ff7837a01eff5bad5ccc",
+    "README.md": "8caa305dff8419918e400e6ebb37001f33446b57bc143e26372f16ac746f4f5d",
+    "tree-sitter.json": "f601be493780329f59b009ca58b4050dc7d3e2f3aefb209db88154f9e79169c0",
+    "queries/folds.scm": "4f00b0b392dce70a0127b67d1c7858f1074768125f3c1702b22acd036e5c9ba0",
+    "queries/highlights.scm": "d596694dbd96e036cc5392cae707845e445740618983bfc9571c3ac897410dd0",
+    "queries/indents.scm": "8c025f8b671167e87f371ef230cd68c953361c5a6f735cbb89985f791ffa7da0",
+    "queries/injections.scm": "fd541e467fd2667ed7cfdf604b0f3b3d1ac2632791972840eaedd0b99a581e58",
+    "queries/locals.scm": "430a7d71c30212e1e0e21eb1b3ed71959fb71bf74a6fea27a0efbf491ebda1c7",
+    "queries/outline.scm": "8646875169da813e8e273deb1e4a84627a11317c07cdad9dd6594279c4b73edd",
+    "queries/tags.scm": "6d3884e3f785d621128356a23ac81dfc438d9a853b8ee24b8070dc2caaf631ca",
+    "queries/textobjects.scm": "a8086f55963e0c79c91ded41c5dacc8da8ec8753f05b4db3ea70ce56e4281fa4"
+  },
+  "localFiles": {
+    "grammar.js": "09cfb4bc08f1e5114900424d5960418f73395cd7e131d1e541f5da161c5e0289",
+    "src/parser.c": "e7e46f4fea8429e8e7193270995863a45aec25fd4df69f655c51319a8b976f3e",
+    "src/grammar.json": "0ac6c8dd382d998c98a4ce5b761819aaf74ada743f88c0fdbcdb6350283b12cb",
+    "src/node-types.json": "3cdb9f80200723c93f4e1949f4fd94cc2715216803d3019786a03dc98fdf9501"
+  },
+  "localChanges": "LOCAL_CHANGES.md",
+  "upstreamCorpus": "tree-sitter test: 304/304 before and after the local changes"
+}

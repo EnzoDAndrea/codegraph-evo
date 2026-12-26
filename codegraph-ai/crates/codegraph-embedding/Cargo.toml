@@ -1,0 +1,24 @@
+# Created by Enzo D'Andrea <dandreaenzo@gmail.com>.
+# SPDX-License-Identifier: Apache-2.0
+
+[package]
+name = "codegraph-embedding"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "OpenAI-compatible embedding server over the in-process ONNX engine"
+
+[[bin]]
+name = "codegraph-embedding"
+path = "src/main.rs"
+
+[dependencies]
+codegraph-memory.workspace = true
+tokio.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+hyper = { version = "1", features = ["server", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+http-body-util = "0.1"

@@ -1,0 +1,14 @@
+CodeGraph
+Copyright 2025-2026 Andrey Vasilevsky <anvanster@gmail.com>
+
+This product includes software developed by Andrey Vasilevsky
+(https://github.com/codegraph-ai/codegraph).
+
+Licensed under the Apache License, Version 2.0.
+
+Java grammar: tree-sitter-java0.23.5 at
+94703d5a6bed02b98e438d7cad1136c01a60ba2c, MIT. Reviewed grammar fork
+in crates/codegraph-java/grammar; license and original SHA256 in upstream.json.
+
+Modified by Enzo D'Andrea <dandreaenzo@gmail.com>: Adds a notice for the vendored, reviewed
+tree-sitter-java grammar (MIT) in crates/codegraph-java/grammar.

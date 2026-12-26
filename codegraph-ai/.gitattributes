@@ -1,0 +1,3 @@
+# Created by Enzo D'Andrea <dandreaenzo@gmail.com>.
+* text=auto eol=lf
+*.bat text eol=crlf

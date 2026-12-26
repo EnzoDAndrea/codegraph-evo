@@ -1,0 +1,12 @@
+# overlay used by codegraph.sh on hosts that expose NVIDIA GPUs only through CDI (e.g. with the Kubernetes
+# NVIDIA device plugin), where `driver: nvidia` reservations fail. EMBEDDING_CDI_DEVICE selects the device
+# (default every GPU); EMBEDDING_GPU_COUNT sets vLLM data parallelism.
+services:
+  embedding-cuda:
+    deploy:
+      resources:
+        reservations:
+          devices: !override
+            - driver: cdi
+              device_ids: ["${EMBEDDING_CDI_DEVICE:-nvidia.com/gpu=all}"]
+              capabilities: [gpu]

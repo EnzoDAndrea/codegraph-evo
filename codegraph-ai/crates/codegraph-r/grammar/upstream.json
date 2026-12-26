@@ -1,0 +1,23 @@
+{
+    "package": "tree-sitter-r",
+    "version": "1.2.0",
+    "repository": "https://github.com/r-lib/tree-sitter-r",
+    "commit": "e9944e9801595ad484f49be492daf0c4c81547ef",
+    "paths": [
+        "grammar.js",
+        "src",
+        "LICENSE",
+        "tree-sitter.json"
+    ],
+    "license": "MIT",
+    "license_sha256": "de2e49529f03d573bc3fa229dc83acfe22c63a5ad1766b289563edfd45b72dea",
+    "generator": {
+        "package": "tree-sitter-cli",
+        "version": "0.24.7",
+        "abi": 14,
+        "environment": "node:22-trixie",
+        "reproduces_upstream": "grammar.js of v1.2.0 regenerates parser.c, grammar.json and node-types.json byte for byte"
+    },
+    "replaces": "tree-sitter-r-src/ (parser.c, scanner.c and headers of v1.2.0 without provenance; byte-identical)",
+    "local_changes": []
+}

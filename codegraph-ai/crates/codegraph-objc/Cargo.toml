@@ -1,0 +1,30 @@
+# Modified by Enzo D'Andrea <dandreaenzo@gmail.com>: Adds tree-sitter-language and a cc build dependency, and drops
+#   tree-sitter-objc.
+# Copyright 2024-2026 Andrey Vasilevsky <anvanster@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+
+[package]
+name = "codegraph-objc"
+version = "0.2.1"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Objective-C parser for CodeGraph"
+
+[dependencies]
+codegraph.workspace = true
+codegraph-parser-api.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tree-sitter = "0.25"
+tree-sitter-language = "0.1"
+rayon = "1.10"
+
+[build-dependencies]
+cc = "1.0"
+
+[lib]
+name = "codegraph_objc"
+path = "src/lib.rs"

@@ -1,0 +1,11 @@
+# overlay used when the launcher chose one NVIDIA GPU through the driver reservation (`--gpus`): the GPU by
+# UUID instead of `count`, so a desktop GPU is never taken by default.
+services:
+  embedding-cuda:
+    deploy:
+      resources:
+        reservations:
+          devices: !override
+            - driver: nvidia
+              device_ids: ["${EMBEDDING_GPU_UUID:?set by the launcher}"]
+              capabilities: [gpu]

@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+# Created by Enzo D'Andrea <dandreaenzo@gmail.com>.
+#
+# Publish the current directory to CodeGraph without Git: pack it, upload it to the manager, wait for the publication.
+# The first upload of a name creates the project; the next ones replace its content.
+#
+#   export MANAGER_API_KEY=...                      # value of MANAGER_API_KEY in .env
+#   export CODEGRAPH_MANAGER=http://127.0.0.1:8081  # manager address (this is the default)
+#   codegraph-push [project-name]                   # default: name of the current directory
+set -euo pipefail
+
+CODEGRAPH_MANAGER="${CODEGRAPH_MANAGER:-http://127.0.0.1:8081}"
+if [[ -z "${MANAGER_API_KEY:-}" ]]; then
+    echo 'ERROR: MANAGER_API_KEY is not set (export MANAGER_API_KEY="...")' >&2
+    exit 1
+fi
+
+PROJECT="${1:-}"
+if [[ -z "$PROJECT" ]]; then
+    PROJECT="$(basename "$PWD")"
+    if [[ -t 0 ]]; then
+        read -rp "CodeGraph project name [$PROJECT]: " answer
+        PROJECT="${answer:-$PROJECT}"
+    fi
+fi
+if [[ ! "$PROJECT" =~ ^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$ ]]; then
+    echo "ERROR: invalid project name: letters, digits, '.', '_' and '-' only" >&2
+    exit 1
+fi
+
+archive="$(mktemp "${TMPDIR:-/tmp}/codegraph-push.XXXXXX")"
+trap 'rm -f -- "$archive"' EXIT
+
+echo "Project: $PROJECT"
+echo "Source:  $PWD"
+echo "Manager: $CODEGRAPH_MANAGER"
+
+# Dependencies, build output and local secrets are never sent
+COPYFILE_DISABLE=1 tar \
+    --exclude='.git' \
+    --exclude='node_modules' \
+    --exclude='target' \
+    --exclude='build' \
+    --exclude='dist' \
+    --exclude='.idea' \
+    --exclude='.vscode' \
+    --exclude='.gradle' \
+    --exclude='.mvn/wrapper' \
+    --exclude='*.log' \
+    --exclude='.env' \
+    --exclude='.env.*' \
+    --exclude='secrets' \
+    --exclude='*.pem' \
+    --exclude='*.key' \
+    --exclude='.venv' \
+    --exclude='__pycache__' \
+    --exclude='.DS_Store' \
+    -czf "$archive" .
+echo "Archive: $(du -h "$archive" | cut -f1)"
+
+# The key goes through a file descriptor, never on the command line
+curl --fail-with-body --show-error --silent -X PUT \
+    -H @<(printf 'X-API-Key: %s\n' "$MANAGER_API_KEY") \
+    -F "archive=@$archive;filename=$PROJECT.tar.gz" \
+    "$CODEGRAPH_MANAGER/api/v1/projects/$PROJECT"
+echo
+echo "Published: $PROJECT (indexing continues in the background, see the console)"

@@ -1,0 +1,28 @@
+{
+    "package": "tree-sitter-ocaml",
+    "version": "0.26.0",
+    "repository": "https://github.com/tree-sitter/tree-sitter-ocaml",
+    "commit": "7221beb2cf9c544d285c1373d86a6f366a925195",
+    "paths": [
+        "common/scanner.h",
+        "common/common.mak",
+        "grammars/ocaml/grammar.js",
+        "grammars/ocaml/src",
+        "grammars/interface/grammar.js",
+        "grammars/interface/src",
+        "LICENSE",
+        "tree-sitter.json"
+    ],
+    "license": "MIT",
+    "license_sha256": "f977a20805dd6e275f14bc090a5f8e638401dad4df366841c1060f12c75b74ae",
+    "generator": {
+        "package": "tree-sitter-cli",
+        "version": "0.27.0",
+        "abi": 15,
+        "environment": "node:22-trixie (glibc 2.41; the 0.27.0 binary needs GLIBC_2.39)",
+        "reproduces_upstream": "the unmodified grammar.js files regenerate the v0.26.0 parser.c, grammar.json and node-types.json byte for byte with tree-sitter.json metadata version 0.25.0 (the parser.c of v0.26.0 was generated at f9ff789, before the version bump)"
+    },
+    "local_changes": [
+        "primitive alias `external f [: t] = M.g` (field alias), module hole `_` as a module expression (module_hole), an illegal backslash escape kept as escape_sequence (lexer warning 14), `{ f () with x }` (record_update_expr of OCaml 5.5); upstream corpus 122/122 after the changes"
+    ]
+}

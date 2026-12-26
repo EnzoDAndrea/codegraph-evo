@@ -1,0 +1,40 @@
+# codegraph-embedding, the OpenAI embeddings API over
+# the in-process ONNX engine (installations without a GPU). The CUDA backend is vLLM
+# (upstream image), not built here.
+# compiled on the build platform, cross-compiled for arm64.
+FROM --platform=$BUILDPLATFORM rust:1.90-trixie@sha256:e227f20ec42af3ea9a3c9c1dd1b2012aa15f12279b5e9d5fb890ca1c2bb5726c AS build
+ARG TARGETARCH
+ARG BUILDARCH
+COPY scripts/rust-cross-env.sh /usr/local/bin/rust-cross-env.sh
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    clang libclang-dev cmake pkg-config libssl-dev python3 binutils && \
+    if [ "$TARGETARCH" != "$BUILDARCH" ]; then \
+      [ "$TARGETARCH" = arm64 ] || { echo "unsupported target $TARGETARCH" >&2; exit 1; }; \
+      apt-get install -y --no-install-recommends gcc-aarch64-linux-gnu g++-aarch64-linux-gnu \
+        libc6-dev-arm64-cross binutils-aarch64-linux-gnu && rustup target add aarch64-unknown-linux-gnu; \
+    fi && rm -rf /var/lib/apt/lists/*
+WORKDIR /engine
+COPY codegraph-ai/ /engine/
+RUN --mount=type=cache,target=/usr/local/cargo/registry \
+    --mount=type=cache,id=cg-embedding-target-${TARGETARCH},target=/engine/target \
+    . /usr/local/bin/rust-cross-env.sh && \
+    cargo build --locked --release $CARGO_TARGET_ARGS -p codegraph-embedding && \
+    cp target/$CARGO_OUT_DIR/release/codegraph-embedding /engine/codegraph-embedding && \
+    $STRIP --strip-debug /engine/codegraph-embedding
+
+FROM debian:trixie-slim
+# The model cache belongs to the runtime user, so that a new volume mounted on it is writable
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl tini \
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd --uid 10001 --user-group --create-home --home-dir /home/codegraph codegraph \
+    && install -d -o 10001 -g 10001 /home/codegraph/.codegraph /home/codegraph/.codegraph/fastembed_cache
+COPY --from=build /engine/codegraph-embedding /usr/local/bin/codegraph-embedding
+USER 10001:10001
+ENV HOME=/home/codegraph \
+    CODEGRAPH_EMBEDDING_MODEL=embeddings_small \
+    CODEGRAPH_EMBEDDING_ENGINE_MODEL=jina-code-v2 \
+    CODEGRAPH_EMBEDDING_LISTEN=0.0.0.0:8000
+EXPOSE 8000
+HEALTHCHECK --interval=15s --timeout=3s --start-period=120s --retries=3 \
+    CMD curl -fsS http://127.0.0.1:8000/ready >/dev/null || exit 1
+ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/codegraph-embedding"]

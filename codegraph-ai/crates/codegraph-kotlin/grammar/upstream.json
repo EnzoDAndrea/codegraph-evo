@@ -1,0 +1,26 @@
+{
+    "package": "tree-sitter-kotlin",
+    "version": "0.3.8",
+    "repository": "https://github.com/fwcd/tree-sitter-kotlin",
+    "archive": "https://static.crates.io/crates/tree-sitter-kotlin/tree-sitter-kotlin-0.3.8.crate",
+    "archive_sha256": "54ff60aeb036f5762515ceb31404512ea4f9599764bcd3857074bb82867bdd34",
+    "license": "MIT",
+    "license_origin": "https://raw.githubusercontent.com/fwcd/tree-sitter-kotlin/e1a2d5ad1f61f5740677183cd4125bb071cd2f30/LICENSE",
+    "license_sha256": "948495f61768f7de26bcc61113d8cd95f50bbc15adb678c28c941c6c8fcd5903",
+    "generator": {
+        "package": "tree-sitter-cli",
+        "version": "0.25.10",
+        "abi": 15
+    },
+    "local_changes": [
+        "Allow contextual override identifiers with member/class modifier conflicts",
+        "Allow navigation expressions as assignment targets for call receivers",
+        "allow Kotlin1.9 range-until operator ..< alongside closed range ..",
+        "`fun interface` (Kotlin 1.4) and indexing assignment targets on any receiver (`m.attributes()[k] = v`), per Kotlin's classDeclaration/directlyAssignableExpression",
+        "unary prefix operators at PREC.PREFIX (above binary and infix operators, as Kotlin's prefixUnaryExpression), annotations/labels unchanged; GLR conflict call/prefix/comparison",
+        "`!in`/`!is` are operators only when followed by whitespace (Kotlin NOT_IN/NOT_IS): `!isEmpty()` is `!` and an identifier",
+        "Kotlin hard keywords (as break class continue do else false for fun if in interface is null object package return super this throw true try typealias val var when while) reserved in simple_identifier only (reserved word set `hard`; tree-sitter.json added so the generator emits ABI 15)",
+        "class modifiers `annotation`, `sealed`, `enum` are simple identifiers outside a modifier list (`{ annotation -> … }`, `annotation(\"…\")`)",
+        "known gaps closed: newline before a primary constructor with `constructor` (`class A<T>` NL `private`/`internal`/`@Inject constructor(`) through the zero-width external token `_primary_constructor_newline` (scanner.c, only where the class header allows a primary constructor); no automatic semicolon before `as`/`as?` and before `where` + type parameter (scanner.c); star-projected callable receiver `KClass<*>::f`; runs of binary digits `0b1010`; qualified function-type receiver `A.B.() -> R`; regenerated with tree-sitter-cli 0.25.10 (release binary) + Node 22.22.2 in cg-b285-builder:local"
+    ]
+}

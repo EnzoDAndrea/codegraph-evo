@@ -1,0 +1,31 @@
+{
+ "package": "tree-sitter-erlang",
+ "version": "0.15.0",
+ "source": "crates.io",
+ "crateSha256": "f2091cce4eda19c03d77928c608ac6617445a6a25691dde1e93ac0102467a6be",
+ "repository": "https://github.com/WhatsApp/tree-sitter-erlang",
+ "vcs": {
+  "git": {
+   "sha1": "a260cb65eaa6e055289a34434f98c3aae6137ed5"
+  }
+ },
+ "license": "MIT",
+ "originalFiles": {
+  ".cargo_vcs_info.json": "ce605458cfc60f74227b9f0814bf53e5a088adab00e56dd0e2c8f08ebd3c79c4",
+  "Cargo.lock": "edb7ecdcec525b4df94376e97a115cfb69d3ed411ccdf117d79f4bf7f987fddc",
+  "Cargo.toml": "1c8937e9ff64b3a5d7c5decea9698c81a490e95d6ab6b923507db7494c2e7ef9",
+  "Cargo.toml.orig": "3b6fd45f386e349401b928f013a9c0a4b79b6c5a151d7c86bfd13bfcb109d751",
+  "README.md": "004c9de4f9d3664814239a5e3763b4abd0cd4e57f7a7b122d1cc77ff4662ca21",
+  "bindings/rust/build.rs": "f762a7ab420e00451a0aa605db07c6ed9353633091a88f4fc580ce9ebd3809e4",
+  "bindings/rust/lib.rs": "023765edcb10aa08c2aa9b86e81bc0a25db3cd4c73eef411115915e92e16c599",
+  "grammar.js": "35796e4d9e8bdacbca027bd6402eef12f71d17e40efa8e7376f06173fc57c91d",
+  "queries/highlights.scm": "7529de2d7201bcc0b5562b0e3f5ec029ceaac82b4984eed1bc676996b714ade7",
+  "src/grammar.json": "f3b2d3584baeebc7b0aeb0ab7e29d3aadc974d006537024bf3967cf37fafd0a3",
+  "src/node-types.json": "cd83f4320870e2dfd9ebdeaa63ead983e376d28e5972ffbdc194b4a5c0deb298",
+  "src/parser.c": "d7fb06efcbc0179528c47af1f3361d421c33dc56079ada3e8456a6fc1e4c58be",
+  "src/scanner.c": "3cedecaad3e5f8461e4e3f7fb253e5c22acb0bd2297ecea38b52f4cf66512210",
+  "src/tree_sitter/alloc.h": "55fa70dbab101b72fb87c80d9fa51ee61ab6b94edbff0a73b1f382924a891c71",
+  "src/tree_sitter/array.h": "6ea7e03b02b5654e49bc6c4681d6eeaf30e38de70547b46bb0128f8c84957f9c",
+  "src/tree_sitter/parser.h": "64720a93d46ad7eb27cac63d142e1c7575c3b7207c15e4899cf0243aaff0c033"
+ }
+}

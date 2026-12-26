@@ -1,0 +1,23 @@
+{
+    "package": "tree-sitter-objc",
+    "version": "3.0.2",
+    "repository": "https://github.com/tree-sitter-grammars/tree-sitter-objc",
+    "commit": "18802acf31d0b5c1c1d50bdbc9eb0e1636cab9ed",
+    "archive": "https://static.crates.io/crates/tree-sitter-objc/tree-sitter-objc-3.0.2.crate",
+    "archive_sha256": "9ca8bb556423fc176f0535e79d525f783a6684d3c9da81bf9d905303c129e1d2",
+    "license": "MIT",
+    "license_origin": "https://raw.githubusercontent.com/tree-sitter-grammars/tree-sitter-objc/18802acf31d0b5c1c1d50bdbc9eb0e1636cab9ed/LICENSE",
+    "license_sha256": "099c44248f8cf353123211318680e93465587c005a4b3730ce8cb5334de043d6",
+    "generator": {
+        "package": "tree-sitter-cli",
+        "version": "0.24.5",
+        "abi": 14,
+        "inputs": [
+            "tree-sitter-c@0.23.4 (npm, required by grammar.js)"
+        ],
+        "reproduces_upstream": "the unmodified grammar.js regenerates the v3.0.2 parser.c byte for byte"
+    },
+    "local_changes": [
+        "Apple SDK annotation macros completed (no-argument and availability forms with platform(version, …) arguments, visionOS/Mac Catalyst platforms) and allowed repeatedly after declarations, enumerators and between a function declarator and its body; nullability keywords nonnull/null_unspecified/null_resettable/cg_nullable; SDK region markers (NS_ASSUME_NONNULL_BEGIN/END, NS_HEADER_AUDIT_BEGIN(…), CF_*); NS_ENUM/NS_OPTIONS/NS_CLOSED_ENUM/NS_ERROR_ENUM (and CF_) as enum_specifier, also in a typedef without declarator; libextobjc scope macros @weakify/@strongify/@onExit; a selector name as a macro argument; the @protocol(Name) expression"
+    ]
+}

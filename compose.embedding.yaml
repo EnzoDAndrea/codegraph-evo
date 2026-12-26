@@ -1,0 +1,150 @@
+# embedding service for the Compose stack, as an overlay of
+# docker-compose.yml (`scripts/start-embedding.sh` picks the profile):
+#   cpu    -> codegraph-embedding (Jina Code V2, ONNX) in a container
+#   cuda   -> vLLM with jinaai/jina-code-embeddings-0.5b on an NVIDIA GPU
+#   native -> the engine runs on the host (macOS, not in a container); a proxy on the
+#             internal network forwards `embedding:8000` to host.docker.internal:8000
+# Every repository runtime (reader and builder) talks the OpenAI embeddings API to `embeddings_small` at
+# http://embedding:8000 on the internal network; only the embedding services reach the
+# internet (weights download on first start, then the volume).
+services:
+  # The manager requests indexes for the model the runtimes serve.
+  manager-api:
+    environment:
+      CODEGRAPH_EXPECTED_MODEL: embeddings_small
+
+  git-worker:
+    environment:
+      CODEGRAPH_EXPECTED_MODEL: embeddings_small
+
+  # the runtime controller publishes the key as the `codegraph-embedding-key` Secret mounted by every
+  # repository runtime (as on Kubernetes); endpoint, alias, prefixes and profile are in its configuration.
+  runtime-controller:
+    secrets: [embedding_api_key]
+
+  embedding-cpu:
+    profiles: [cpu]
+    build:
+      context: .
+      dockerfile: Dockerfile.embedding
+    image: ${CODEGRAPH_EMBEDDING_IMAGE:-codegraph-embedding:local}
+    restart: unless-stopped
+    mem_limit: 4g
+    environment:
+      CODEGRAPH_EMBEDDING_TOKEN_FILE: /run/secrets/embedding_api_key
+    secrets: [embedding_api_key]
+    volumes:
+      - embedding-models:/home/codegraph/.codegraph/fastembed_cache
+    networks:
+      edge: {}
+      backend:
+        aliases: [embedding]
+
+  embedding-cuda:
+    profiles: [cuda]
+    image: vllm/vllm-openai:v0.31.0@sha256:c1c9f6fd5c109ba7f0546a59f5b2f15fb87f64c77782e90a27b648b42a8e67c3
+    restart: unless-stopped
+    entrypoint: ["/bin/bash", "-c"]
+    # the key is read from the secret file, never from the environment of the compose file
+    command:
+      - >-
+        if [ -n "$${EMBEDDING_CUDA_VISIBLE_DEVICES}" ]; then export CUDA_VISIBLE_DEVICES="$${EMBEDDING_CUDA_VISIBLE_DEVICES}"; fi;
+        exec vllm serve jinaai/jina-code-embeddings-0.5b
+        --revision 4db235132dafbe56a8b9c5f59b59795ecf58a4a7
+        --runner pooling --served-model-name embeddings_small --dtype float32
+        --pooler-config '{"seq_pooling_type": "LAST", "use_activation": true}'
+        --max-model-len 8192 --gpu-memory-utilization 0.6 --port 8000
+        --data-parallel-size ${EMBEDDING_GPU_COUNT:-1}
+        --api-key "$$(cat /run/secrets/embedding_api_key)"
+    environment:
+      # one GPU chosen by the launcher; with a CDI `all` device the index (PCI order) selects it
+      CUDA_DEVICE_ORDER: PCI_BUS_ID
+      EMBEDDING_CUDA_VISIBLE_DEVICES: ${EMBEDDING_CUDA_VISIBLE_DEVICES:-}
+      HF_HOME: /models
+      VLLM_NO_USAGE_STATS: "1"
+      DO_NOT_TRACK: "1"
+    secrets: [embedding_api_key]
+    volumes:
+      - embedding-models:/models
+    shm_size: 1g
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: ${EMBEDDING_GPU_COUNT:-1}
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8000/health >/dev/null"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 300s
+    networks:
+      edge: {}
+      backend:
+        aliases: [embedding]
+
+  # Intel GPU through OpenVINO (amd64): jina-code-embeddings-0.5b exported and verified at the first start
+  embedding-openvino:
+    profiles: [openvino]
+    build:
+      context: embedding-openvino
+      target: public
+    image: ${CODEGRAPH_EMBEDDING_OPENVINO_IMAGE:-codegraph-embedding-openvino:local}
+    restart: unless-stopped
+    # as the Kubernetes deployment in service (kubernetes/embedding/openvino.yaml + 0.0.x renderer): user
+    # 10001 with the node's render group, GPU (FP16), 4 threads, 2-8 GiB, no privileges, /ready and /health probes
+    user: "10001:10001"
+    environment:
+      CODEGRAPH_EMBEDDING_MODEL: embeddings_small
+      CODEGRAPH_EMBEDDING_TOKEN_FILE: /run/secrets/embedding_api_key
+      CODEGRAPH_OPENVINO_DEVICE: GPU
+      CODEGRAPH_OPENVINO_THREADS: "4"
+      CODEGRAPH_OPENVINO_CACHE_DIR: /cache/openvino
+      CODEGRAPH_EMBEDDING_MAX_TOKENS: "8192"
+      CODEGRAPH_EMBEDDING_BATCH_TOKENS: "4096"
+      CODEGRAPH_EMBEDDING_QUARANTINE_FILE: /cache/stalled-rows-v1.json
+    devices:
+      - /dev/dri:/dev/dri
+    group_add:
+      - "${RENDER_GID:-109}"
+    cpus: 4
+    mem_limit: 8g
+    mem_reservation: 2g
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    secrets: [embedding_api_key]
+    volumes:
+      - embedding-openvino-cache:/cache
+    healthcheck:
+      # first start: download + verified export of the model, then compile (the Kubernetes startup probe allows 10
+      # minutes for the compile alone)
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8000/ready >/dev/null"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 1800s
+    networks:
+      edge: {}
+      backend:
+        aliases: [embedding]
+
+  embedding-native:
+    profiles: [native]
+    image: alpine/socat:1.8.0.3@sha256:beb4a68d9e4fe6b0f21ea774a0fde6c31f580dde6368939ed70100c5385b015e
+    restart: unless-stopped
+    command: ["TCP-LISTEN:8000,fork,reuseaddr", "TCP:host.docker.internal:${OMLX_PORT:-8765}"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    networks:
+      edge: {}
+      backend:
+        aliases: [embedding]
+
+volumes:
+  embedding-models: {}
+  embedding-openvino-cache: {}
+
+secrets:
+  embedding_api_key:
+    file: ${CODEGRAPH_EMBEDDING_KEY_FILE:?Set CODEGRAPH_EMBEDDING_KEY_FILE to a private file with the embedding API key}

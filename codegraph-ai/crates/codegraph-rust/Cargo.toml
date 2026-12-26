@@ -1,0 +1,32 @@
+# Modified by Enzo D'Andrea <dandreaenzo@gmail.com>: Adds a serde_json dependency and builds tree-sitter-rust from a
+#   vendored local grammar instead of the crates.io release.
+# Copyright 2024-2026 Andrey Vasilevsky <anvanster@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+
+[package]
+name = "codegraph-rust"
+version = "0.2.1"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Rust parser for CodeGraph - extracts code entities and relationships from Rust source files"
+keywords = ["rust", "parser", "code-analysis", "ast"]
+categories = ["parser-implementations", "development-tools"]
+
+[dependencies]
+# Workspace dependencies
+codegraph.workspace = true
+codegraph-parser-api.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+# Rust parser - tree-sitter based
+tree-sitter = "0.25"
+tree-sitter-rust = { path = "grammar" }  # vendored 0.24.2 + struct pattern attributes
+rayon = "1.10"
+
+[lib]
+name = "codegraph_rust"
+path = "src/lib.rs"

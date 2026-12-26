@@ -1,0 +1,11 @@
+# Created by Enzo D'Andrea <dandreaenzo@gmail.com>.
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
+python-multipart>=0.0.9,<1
+SQLAlchemy>=2.0,<3
+alembic>=1.13,<2
+psycopg[binary]>=3.2,<4
+cryptography>=50,<51
+argon2-cffi>=23.1,<26
+aiohttp>=3.12,<4
+mcp>=1.12.4,<2

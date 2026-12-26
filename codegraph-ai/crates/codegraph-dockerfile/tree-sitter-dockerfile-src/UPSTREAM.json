@@ -1,0 +1,60 @@
+{
+ "package": "tree-sitter-dockerfile-updated",
+ "version": "0.2.0",
+ "source": "crates.io",
+ "crateSha256": "5e61eb704364be179ab9be89e2891c8e77c0041eca5891a5c04164a21f6df7a0",
+ "repository": "https://github.com/c-gamble/tree-sitter-dockerfile",
+ "vcs": {
+  "git": {
+   "sha1": "9bae81a7069d89d5bbb18dba97fee5b70f4f0169"
+  }
+ },
+ "license": "MIT",
+ "originalFiles": {
+  ".cargo_vcs_info.json": "860e5a1a6abf6353a29e66d6be70d98225398ecf749448d2d4ccc4df03d90772",
+  "Cargo.lock": "74fd0f1ce75dc01bfad3e5d52bdf7dd033efb5d0e54153da91efc4d0cb31a793",
+  "Cargo.toml": "1088eee777b9fd725c4ba92aa7f8e2d18334750df7faa50cc36c834e01647070",
+  "Cargo.toml.orig": "eb012dcca44d9dc5400df094e9d9f001afacd1742b6ea6bc652df5c5d0817113",
+  "README.md": "de19e2e2901c101fb135d72863d6a1d79e33fe37f59b04b047f11f7799c1f6cf",
+  "bindings/rust/build.rs": "eac015f244525c09228f029a683c5e00b51488940478c16bbafec414d8e84f1b",
+  "bindings/rust/lib.rs": "69699858477bf2bea4ad8d5df182176bf41613be21092c82718466be252d548f",
+  "grammar.js": "9b1d516b80fd3261757eddaa2d8e99e628643937232af93a1ea576911aa1e960",
+  "queries/highlights.scm": "665444fb7c8099602c78f9563525dedc23bb227fb0a6323820eb10be2592b318",
+  "src/grammar.json": "c7248d23cd9f143958eb25829a7447a864bf7751791ca56660354b04513b4ac8",
+  "src/node-types.json": "1a68d713a6d8f3ff10e25a674f7b5eb8083cd1851da64e4cd7bb73bd585e9497",
+  "src/parser.c": "4265eb2433dd67d270e4a901312d7050f686e6a45dca9e7879fdd2d49e7ed501",
+  "src/scanner.c": "1080c2eb2ac41f102974e009cb62f644d9d638dd2468d0a700674d07d346fde7",
+  "src/tree_sitter/alloc.h": "b29c1c9fb7cc82f58c84b376df1297d6e2737a1d655fd356db0859e3c29c2fea",
+  "src/tree_sitter/array.h": "4ff743903dc46f5db6aa54f31c6b4d160a8a9779e5b2ab1ee59ae7ebcd850ea1",
+  "src/tree_sitter/parser.h": "a1f6ef161fbaf48a0e10fca90ef5290a062462b307b3898aa562993853b9f80a"
+ },
+ "corpus": {
+  "commit": "9bae81a7069d89d5bbb18dba97fee5b70f4f0169",
+  "files": {
+   "add.txt": "48c2595c262901735c4316f3fff4546777e5e83c097779d7bf99bbdbe4bdc8e4",
+   "arg.txt": "83d7ede07ddff7b6154d7837e38d051d62cd5645c4a689adf3b7463b523d9453",
+   "cmd.txt": "d8ba045755dd708a824d9d808d6fe441d6835a457c016bd51cb28931c4c39b73",
+   "combo.txt": "0037147629cc844422360a45dce199bf1f8aa705a2c470c4dadd54b70b5c384e",
+   "comment.txt": "a6d3ed6e535ffc80492b7721bfab55a50acb2d9de0cb8256f8183220b9f51533",
+   "copy.txt": "7723ac31e341e0eb29d72f569a03c98fa923d1ff392a98fc2d7a7d90ceffa185",
+   "cross_build.txt": "c3d9b15dcab03338dd670177b77793d55d5a90240362cbda0692879132fc6e30",
+   "entrypoint.txt": "7f7c570a13a5cb604f222afea98bcad498f8a8820bb221f1967ad466a7e67da3",
+   "env.txt": "5ae75e9bd32c36f1f39c6547b46af2160c9bc19164ac543f9b19ad3dedc6bdec",
+   "expose.txt": "2c9b65522491eddf1be55f81c502c6d2cc638e25c19a95e54b590fa3b09414fa",
+   "from.txt": "80fb1cc7c348ce684a29ff4a6a5491a063eabddfc4cbccb3f771cbda2c71b124",
+   "healthcheck.txt": "5f7bd9b13a1c06f9fa1505ea9f640667024c2f49c9f4d938e45244232620e71b",
+   "heredoc.txt": "68e2039a87685330330481021ed878837f438a406c213cbb306ac0c0e9ef5f8d",
+   "label.txt": "4bc5a84f1c0130aa19c909a7b0545eaca38741ad1f32ae7a9444a1cda2e51232",
+   "maintainer.txt": "006405f9f7684de8499f7bb85afc8e3674b1268c1dbd701a6d8e034cb00fc6e3",
+   "onbuild.txt": "ce1544f4a1082d3a1e28b1c2f80f92c8347f427aab5e5f00e7793713ac259d4d",
+   "run.txt": "df1979749df6e5c3c88288e8135b1733294053b5aebe7ee30fcc2f49d54755e6",
+   "shell_instruction.txt": "1f73e20374bac45b9b9d2d30529e23d4c58c67e89f88920a57af420480fe73c5",
+   "stopsignal.txt": "811de383472dd394495d0c7da23162c01b3e9a7e0b839ad75850f35f92585bb6",
+   "strings.txt": "aafb38fd7ae2d9aecedc714cb7514016341dae29f28e9e5f76553050f72b5ba4",
+   "user.txt": "854198dc4f79842f631ce9935ce494840bd856d6c03d6389b7eaa6455ecb689e",
+   "vars.txt": "cfd819ce4c0d19d49a3ffae16678029ca1238656883fa12707541cc2c6a73ada",
+   "volume.txt": "b951ce8c144a5253d8ba63b574246336f8a920b71df3a3552393106c42aeae42",
+   "workdir.txt": "d651775e24b8c4d54b023b5c660e2cdcbd5ef9f2bb52cfeccdabf4514eb9a600"
+  }
+ }
+}

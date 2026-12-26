@@ -1,0 +1,5 @@
+{
+  "version": "0.23.1",
+  "npmIntegrity": "sha512-cBNEz/LF0CdIPDqEiAgFnH8CZTZ/CLgaOVzG5m5g1BXD6w2eCAgPva1A2SzkTK5gvnPdEigcQbzpfRwntrbrcQ==",
+  "scope": "Original C JavaScript grammar only, exact upstream cpp package-lock dependency; no runtime C parser changes"
+}

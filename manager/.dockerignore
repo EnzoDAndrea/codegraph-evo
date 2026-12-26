@@ -1,0 +1,6 @@
+# Created by Enzo D'Andrea <dandreaenzo@gmail.com>.
+__pycache__/
+*.py[cod]
+tests/
+.venv/
+.pytest_cache/

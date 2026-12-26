@@ -1,0 +1,4 @@
+# secrets and local state are never committed; only secret/README.md is tracked
+secret/*
+!secret/README.md
+data/

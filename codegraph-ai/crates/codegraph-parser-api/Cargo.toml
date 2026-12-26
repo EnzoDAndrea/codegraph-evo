@@ -1,0 +1,23 @@
+# Modified by Enzo D'Andrea <dandreaenzo@gmail.com>: Adds a tree-sitter 0.25 dependency and drops the empty
+#   dev-dependencies section.
+# Copyright 2024-2026 Andrey Vasilevsky <anvanster@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+
+[package]
+name = "codegraph-parser-api"
+version = "0.2.1"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Shared API and types for CodeGraph language parsers"
+keywords = ["parser", "code-analysis", "ast", "graph"]
+categories = ["parser-implementations", "data-structures"]
+
+[dependencies]
+codegraph.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+serde_json.workspace = true
+# C-family attribute ownership on the blanked parse (same tree-sitter as the C, C++ and Objective-C crates)
+tree-sitter = "0.25"

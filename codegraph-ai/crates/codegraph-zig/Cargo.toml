@@ -1,0 +1,25 @@
+# Modified by Enzo D'Andrea <dandreaenzo@gmail.com>: Adds serde_json as a dependency and removes the tree-sitter,
+#   tree-sitter-language and cc dependencies, since Zig is parsed natively.
+# Copyright 2024-2026 Andrey Vasilevsky <anvanster@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+
+[package]
+name = "codegraph-zig"
+version = "0.2.1"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Zig parser for CodeGraph"
+
+[dependencies]
+codegraph.workspace = true
+codegraph-parser-api.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+rayon = "1.10"
+
+[lib]
+name = "codegraph_zig"
+path = "src/lib.rs"

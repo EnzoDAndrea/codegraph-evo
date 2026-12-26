@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>CodeGraph Manager</title>
+  <!-- the sidebar brand mark: mint tile (border-radius 10 10 10 3 on 35px) with the lucide Code2 symbol -->
+  <path fill="#aee0c8" d="M18 0H46A18 18 0 0 1 64 18V46A18 18 0 0 1 46 64H6A6 6 0 0 1 0 58V18A18 18 0 0 1 18 0Z"/>
+  <g transform="translate(12 12) scale(1.6667)" fill="none" stroke="#174b3b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m18 16 4-4-4-4"/>
+    <path d="m6 8-4 4 4 4"/>
+    <path d="m14.5 4-5 16"/>
+  </g>
+</svg>

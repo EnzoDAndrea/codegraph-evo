@@ -1,0 +1,30 @@
+# Modified by Enzo D'Andrea <dandreaenzo@gmail.com>: Adds a serde_json dependency and replaces the tree-sitter-scala
+#   crate with a local C grammar build via tree-sitter-language and cc.
+# Copyright 2024-2026 Andrey Vasilevsky <anvanster@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+
+[package]
+name = "codegraph-scala"
+version = "0.2.1"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Scala parser for CodeGraph"
+
+[dependencies]
+codegraph.workspace = true
+codegraph-parser-api.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tree-sitter = "0.25"
+tree-sitter-language = "0.1"
+rayon = "1.10"
+
+[build-dependencies]
+cc = "1.0"
+
+[lib]
+name = "codegraph_scala"
+path = "src/lib.rs"

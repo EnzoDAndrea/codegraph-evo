@@ -1,0 +1,14 @@
+# optional overlay for hosts that expose NVIDIA GPUs only through CDI (e.g. a node that also runs the
+# Kubernetes NVIDIA device plugin), where `driver: nvidia` reservations fail. EMBEDDING_CDI_DEVICE is one CDI
+# device name (see /var/run/cdi or /etc/cdi); the default `nvidia.com/gpu=all` (nvidia-ctk cdi generate) exposes every
+# GPU; scripts/start-embedding.sh records the device that works.
+# Set EMBEDDING_GPU_COUNT to the number of GPUs for vLLM data parallelism.
+services:
+  embedding-cuda:
+    deploy:
+      resources:
+        reservations:
+          devices: !override
+            - driver: cdi
+              device_ids: ["${EMBEDDING_CDI_DEVICE:-nvidia.com/gpu=all}"]
+              capabilities: [gpu]

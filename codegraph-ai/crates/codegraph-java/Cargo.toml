@@ -1,0 +1,33 @@
+# Modified by Enzo D'Andrea <dandreaenzo@gmail.com>: Adds a serde_json dependency and builds tree-sitter-java from a
+#   vendored local grammar.
+# Copyright 2024-2026 Andrey Vasilevsky <anvanster@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+
+[package]
+name = "codegraph-java"
+version = "0.1.2"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Java parser for CodeGraph - extracts code entities and relationships from Java source files"
+keywords = ["java", "parser", "code-analysis"]
+categories = ["parser-implementations", "development-tools"]
+
+[dependencies]
+# Workspace dependencies
+codegraph.workspace = true
+codegraph-parser-api.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+# Java parser
+tree-sitter = "0.25"
+# compile the reviewed local grammar source directly.
+tree-sitter-java = { path = "grammar" }
+rayon = "1.10"
+
+[lib]
+name = "codegraph_java"
+path = "src/lib.rs"

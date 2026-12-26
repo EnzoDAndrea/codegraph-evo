@@ -1,0 +1,29 @@
+target/
+*.db
+__pycache__/
+*.pyc
+.env
+.venv/
+node_modules/
+dist/
+.claude/
+.smelt/
+.stellarion/
+.overstory/
+.DS_Store
+
+# Built binaries and packages
+vscode/bin/
+vscode/out/
+vscode/*.vsix
+vscode/CHANGELOG.md
+mcp-package/bin/codegraph-server-*
+mcp-package/bin/onnxruntime.dll
+mcp-package/*.tgz
+
+# Internal docs (not public)
+competitive-analysis.md
+scripts/telemetry-summary.sh
+TODO.md
+TODO_*.md
+.mcp.json

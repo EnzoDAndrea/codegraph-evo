@@ -1,0 +1,32 @@
+# Modified by Enzo D'Andrea <dandreaenzo@gmail.com>: Adds a serde_json dependency and builds tree-sitter-swift from a
+#   local grammar directory instead of the crates.io release.
+# Copyright 2024-2026 Andrey Vasilevsky <anvanster@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+
+[package]
+name = "codegraph-swift"
+version = "0.1.2"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Swift parser for CodeGraph - extracts code entities and relationships from Swift source files"
+keywords = ["swift", "parser", "code-analysis", "tree-sitter"]
+categories = ["parser-implementations", "development-tools"]
+
+[dependencies]
+# Workspace dependencies
+codegraph.workspace = true
+codegraph-parser-api.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+# Swift parser
+tree-sitter = "0.25"
+tree-sitter-swift = { path = "grammar" }
+rayon = "1.10"
+
+[lib]
+name = "codegraph_swift"
+path = "src/lib.rs"
