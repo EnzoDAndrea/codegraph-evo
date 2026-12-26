@@ -66,6 +66,17 @@ More features are listed in the [manual](docs/MANUAL.md#what-else-evo-adds).
 - **You work from the editor.** The VS Code and JetBrains extensions are not part of Evo, and neither is the npm
   package.
 
+## Benchmarks
+
+Tested with real questions on public repositories, such as *who calls this function?* or *which files are affected if I
+rename it?*
+
+- **1,040 of 1,043** common questions answered completely, in 39 languages
+- **30,148 of 30,205** links between functions found, none contradicting the reference, in 5 languages
+
+These repositories were also used to improve the engine, so results on other code may be lower. The questions, the queries,
+the results by language and the limits: **[Benchmarks](docs/BENCHMARKS.md)**.
+
 ## Publish code without Git
 
 No repository, no provider, no webhook: [`codegraph-push`](codegraph-push) publishes the folder you are in, including
