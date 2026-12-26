@@ -7,7 +7,7 @@ CodeGraph Evo is a fork of [CodeGraph](https://github.com/codegraph-ai/codegraph
 version 0.20.1 (commit `489ccf1612555510f8367e3e673181f6a1275fe4`). It is an independent project, not affiliated with
 or endorsed by the original authors.
 
-**[📖 Step-by-step manual](docs/MANUAL.md)** · [Install](deploy-public/README.md) ·
+**[📖 Step-by-step manual](docs/MANUAL.md)** · **[📊 Benchmarks](docs/BENCHMARKS.md)** · [Install](deploy-public/README.md) ·
 [Publish code without Git](#publish-code-without-git) · [Differences from the original](#differences-from-the-original)
 
 ![Console overview](assets/overview.png)
