@@ -1,6 +1,6 @@
 # build the reviewed vendored engine fork directly.
-# the engine is compiled on the build platform, natively for amd64 and cross-compiled for
-# arm64 (never under emulation).
+# the engine is compiled on the build platform: natively for its architecture, cross-compiled for the other one
+# (amd64 or arm64, never under emulation).
 FROM --platform=$BUILDPLATFORM rust:1.90-trixie@sha256:e227f20ec42af3ea9a3c9c1dd1b2012aa15f12279b5e9d5fb890ca1c2bb5726c AS engine-build
 ARG TARGETARCH
 ARG BUILDARCH
@@ -13,9 +13,13 @@ COPY scripts/rust-cross-env.sh /usr/local/bin/rust-cross-env.sh
 RUN apt-get update && apt-get install -y --no-install-recommends \
     clang libclang-dev cmake pkg-config libssl-dev python3 binutils && \
     if [ "$TARGETARCH" != "$BUILDARCH" ]; then \
-      [ "$TARGETARCH" = arm64 ] || { echo "unsupported target $TARGETARCH" >&2; exit 1; }; \
-      apt-get install -y --no-install-recommends gcc-aarch64-linux-gnu g++-aarch64-linux-gnu \
-        libc6-dev-arm64-cross binutils-aarch64-linux-gnu && rustup target add aarch64-unknown-linux-gnu; \
+      case "$TARGETARCH" in \
+        arm64) apt-get install -y --no-install-recommends gcc-aarch64-linux-gnu g++-aarch64-linux-gnu \
+                 libc6-dev-arm64-cross binutils-aarch64-linux-gnu && rustup target add aarch64-unknown-linux-gnu ;; \
+        amd64) apt-get install -y --no-install-recommends gcc-x86-64-linux-gnu g++-x86-64-linux-gnu \
+                 libc6-dev-amd64-cross binutils-x86-64-linux-gnu && rustup target add x86_64-unknown-linux-gnu ;; \
+        *) echo "unsupported target $TARGETARCH" >&2; exit 1 ;; \
+      esac; \
     fi && rm -rf /var/lib/apt/lists/*
 WORKDIR /engine
 COPY codegraph-ai/ /engine/
