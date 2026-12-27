@@ -14,8 +14,12 @@ How to use the console is in the [manual](../docs/MANUAL.md).
 
 ## Use
 
+> **Use version 0.2.0**, the current release on Docker Hub: nothing to build. Versions 0.1.x are older than the code of
+> this repository.
+
 ```bash
-./codegraph.sh up        # first start: generates the secrets, chooses the embedding, builds the images, starts
+export CODEGRAPH_VERSION=0.2.0   # published images; without it, the images are built from the sources
+./codegraph.sh up        # first start: generates the secrets, chooses the embedding, downloads the images, starts
 ./codegraph.sh status    # backend, services, addresses
 ./codegraph.sh logs manager-api
 ./codegraph.sh down      # stops everything (volumes and secrets are kept)
@@ -40,19 +44,19 @@ Settings such as `PROVIDER_ALLOWED_HOSTS` (needed for GitLab) go in `secret/.env
 
 ## Images
 
-By default `up` **builds the images from the sources of this repository**, for the architecture of the machine. The
-first build takes several minutes; later ones reuse what did not change. To update: `git pull`, then
-`./codegraph.sh up`.
-
-To use published images instead, without building, name their version:
+**Recommended: the published images, version 0.2.0.** They are downloaded, not built:
 
 ```bash
-CODEGRAPH_VERSION=X.Y.Z ./codegraph.sh up
+CODEGRAPH_VERSION=0.2.0 ./codegraph.sh up
 ```
 
-They are pulled from `docker.io/enzodandrea`, or from `CODEGRAPH_IMAGE_REPOSITORY`. Versions 0.1.x on Docker Hub are
+They are pulled from `docker.io/enzodandrea`, or from `CODEGRAPH_IMAGE_REPOSITORY`. Do not use versions 0.1.x: they are
 older than the code of this repository. The OpenVINO image exists only for amd64, the others for amd64 and arm64.
 Set the variable at every `up`: without it the images are built.
+
+Without `CODEGRAPH_VERSION`, `up` **builds the images from the sources of this repository**, for the architecture of the
+machine. The first build takes several minutes; later ones reuse what did not change. To update: `git pull`, then
+`./codegraph.sh up`.
 
 ## Embedding backend
 

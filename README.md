@@ -120,12 +120,15 @@ Files changed by the fork carry a `Modified by` notice, new ones a `Created by` 
 
 ```bash
 cd deploy-public
-./codegraph.sh up
+CODEGRAPH_VERSION=0.2.0 ./codegraph.sh up
 ```
 
-It builds the images, generates the secrets, chooses the embedding backend for your machine and prints the addresses
-and the token for the first access. Requires Docker with Compose 2.27 or newer; see
-[`deploy-public/`](deploy-public/README.md).
+> **Use version 0.2.0**, the current release on [Docker Hub](https://hub.docker.com/u/enzodandrea). Versions 0.1.x are
+> older than the code of this repository.
+
+It downloads the images, generates the secrets, chooses the embedding backend for your machine and prints the addresses
+and the token for the first access. Without `CODEGRAPH_VERSION` it builds the images from the sources instead. Requires
+Docker with Compose 2.27 or newer; see [`deploy-public/`](deploy-public/README.md).
 
 ## Build the engine
 
