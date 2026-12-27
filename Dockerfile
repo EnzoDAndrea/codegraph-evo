@@ -33,8 +33,10 @@ COPY scripts/verify_vendored_grammars.py /tmp/verify_vendored_grammars.py
 RUN python3 /tmp/verify_vendored_grammars.py /engine/codegraph-server /engine --unlinked codegraph-cobol >/dev/null
 # no debug sections in the distributed executable (after the grammar check)
 RUN . /usr/local/bin/rust-cross-env.sh && $STRIP --strip-debug /engine/codegraph-server
+# the images carry no e-mail addresses of the authorship notices
+RUN sed -i -E '/(Created|Modified) by/s/ <[^<>@ ]+@[^<>@ ]+>//' /engine/NOTICE
 
-FROM node:22-trixie-slim
+FROM node:22-trixie-slim AS runtime-base
 
 ARG CODEGRAPH_VERSION=0.20.1
 ARG MCP_PROXY_VERSION=6.7.18
@@ -69,7 +71,7 @@ RUN case "$(uname -m)" in \
     esac && pkg=/usr/local/lib/node_modules/@astudioplus/codegraph-mcp/bin && \
     rm -f "$pkg"/codegraph-server-* && \
     ln -s /opt/codegraph/engine/codegraph-server "$pkg/codegraph-server-linux-${engine_arch}"
-COPY codegraph-ai/LICENSE codegraph-ai/NOTICE /opt/codegraph/engine/
+COPY --from=engine-build /engine/LICENSE /engine/NOTICE /opt/codegraph/engine/
 
 # The runtime uses installed executables; npm/npx are build-only tools.
 RUN rm -rf /usr/local/lib/node_modules/npm && \
@@ -105,18 +107,22 @@ RUN mkdir -p \
       /home/codegraph \
       /opt/codegraph
 
-    COPY scripts/codegraph-supervisor.sh /opt/codegraph/supervisor.sh
-    COPY scripts/query_generations.py scripts/query_builder.py scripts/query_telemetry.py scripts/query_reader.py scripts/repository_protocol.py scripts/repository_gateway.py /opt/codegraph/
+# the project's Python ships as sourceless bytecode only: compiled in its own stage, so that no layer of the final
+# image holds the sources
+FROM runtime-base AS app
+COPY scripts/codegraph-supervisor.sh /opt/codegraph/supervisor.sh
+COPY scripts/query_generations.py scripts/query_builder.py scripts/query_telemetry.py scripts/query_reader.py scripts/repository_protocol.py scripts/repository_gateway.py /opt/codegraph/
 COPY manager/source_file_links.py /opt/codegraph/source_file_links.py
 
-    COPY scripts/prepare_model_cache.py /opt/codegraph/prepare_model_cache.py
+COPY scripts/prepare_model_cache.py /opt/codegraph/prepare_model_cache.py
+RUN python3 -m compileall -b -q /opt/codegraph && \
+    sed -i 's/\r$//' /opt/codegraph/supervisor.sh && \
+    sed -i -E '/(Created|Modified) by/s/ <[^<>@ ]+@[^<>@ ]+>//' /opt/codegraph/supervisor.sh && \
+    bash -n /opt/codegraph/supervisor.sh && \
+    chmod 0755 /opt/codegraph/supervisor.sh
 
-    # the project's Python ships as sourceless bytecode only
-    RUN python3 -m compileall -b -q /opt/codegraph && rm -f /opt/codegraph/*.py && \
-      find /opt/codegraph -name __pycache__ -prune -exec rm -rf {} + && \
-      sed -i 's/\r$//' /opt/codegraph/supervisor.sh && \
-      bash -n /opt/codegraph/supervisor.sh && \
-      chmod 0755 /opt/codegraph/supervisor.sh
+FROM runtime-base
+COPY --from=app /opt/codegraph/*.pyc /opt/codegraph/supervisor.sh /opt/codegraph/
 
 ENV HOME=/home/codegraph
 

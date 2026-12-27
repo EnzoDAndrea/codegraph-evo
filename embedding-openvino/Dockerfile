@@ -61,13 +61,16 @@ HEALTHCHECK --interval=15s --timeout=3s --start-period=300s --retries=3 \
 FROM base AS public-build
 RUN /opt/venv/bin/pip install --no-cache-dir --extra-index-url https://download.pytorch.org/whl/cpu \
     torch==2.8.0 transformers==4.56.2 huggingface_hub==0.35.3 numpy==2.2.6
+
+# the project's Python ships as sourceless bytecode only: compiled in its own stage, so that no layer of the final
+# image holds the sources
+FROM public-build AS public-app
 COPY server.py export.py /opt/codegraph-embedding/
+RUN python -m compileall -b -q /opt/codegraph-embedding
 
 FROM public-build AS public
-# the project's Python ships as sourceless bytecode only
-RUN python -m compileall -b -q /opt/codegraph-embedding && rm -f /opt/codegraph-embedding/*.py \
-    && find /opt/codegraph-embedding -name __pycache__ -prune -exec rm -rf {} + \
-    && mkdir -p /cache && chown 10001:10001 /cache
+COPY --from=public-app /opt/codegraph-embedding/*.pyc /opt/codegraph-embedding/
+RUN mkdir -p /cache && chown 10001:10001 /cache
 ENV CODEGRAPH_EMBEDDING_MODEL_DIR=/cache/model \
     CODEGRAPH_EMBEDDING_MODEL_EXPORT=1
 HEALTHCHECK --interval=15s --timeout=3s --start-period=1800s --retries=3 \

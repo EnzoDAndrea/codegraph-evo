@@ -1,4 +1,14 @@
 # Created by Enzo D'Andrea <dandreaenzo@gmail.com>.
+# the project's Python ships as sourceless bytecode only (Alembic `sourceless = true`): compiled in its own stage, so
+# that no layer of the final image holds the sources, nor the e-mail addresses of the authorship notices
+FROM python:3.12-slim AS app
+COPY . /app/manager
+RUN python -m compileall -b -q /app/manager && \
+    find /app/manager -name '*.py' -delete && \
+    find /app/manager -name __pycache__ -prune -exec rm -rf {} + && \
+    rm -f /app/manager/Dockerfile /app/manager/.dockerignore /app/manager/requirements*.txt && \
+    find /app/manager -type f ! -name '*.pyc' -exec sed -i -E '/(Created|Modified) by/s/ <[^<>@ ]+@[^<>@ ]+>//' {} +
+
 FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1
@@ -20,19 +30,12 @@ RUN groupadd --gid 10001 codegraph && \
 
 WORKDIR /app
 
-COPY requirements.txt .
-
-RUN pip install --no-cache-dir --upgrade pip==26.2.1 && \
-    pip install --no-cache-dir -r requirements.txt && \
+RUN --mount=type=bind,source=requirements.txt,target=/tmp/requirements.txt \
+    pip install --no-cache-dir --upgrade pip==26.2.1 && \
+    pip install --no-cache-dir -r /tmp/requirements.txt && \
     pip uninstall -y pip
 
-COPY . /app/manager
-
-# the project's Python ships as sourceless bytecode only (Alembic `sourceless = true`)
-RUN python -m compileall -b -q /app/manager && \
-    find /app/manager -name '*.py' -delete && \
-    find /app/manager -name __pycache__ -prune -exec rm -rf {} + && \
-    rm -f /app/manager/Dockerfile /app/manager/requirements*.txt
+COPY --from=app /app/manager /app/manager
 
 # /runtime-state is the Docker runtime controller's state volume (owned by 10001 on first mount)
 RUN mkdir -p /projects /signals /telemetry /runtime-state /tmp/codegraph-manager /home/codegraph/.codegraph && \
